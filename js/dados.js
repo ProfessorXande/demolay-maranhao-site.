@@ -365,9 +365,9 @@ window.DADOS = {
    "cidade": "São João dos Patos",
    "regiao": "4ª Oficialaria - Médio Sertão",
    "fundacao": "2018",
-   "situacao": "Irregular",
+   "situacao": "Regular",
    "patrocinio": "São João Batista",
-   "ativo": false,
+   "ativo": true,
    "endereco": "Rod, MA-304, Olaria"
   },
   {
