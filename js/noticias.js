@@ -2,6 +2,23 @@
    As 3 mais recentes aparecem na página inicial; todas ficam na página Notícias. */
 window.NOTICIAS = [
   {
+    id: 'democenso-2026-11',
+    data: '2026-11-26',
+    titulo: 'Grande Conselho e Gabinete Estadual lançam o DeMoCenso, o censo dos Capítulos do Maranhão',
+    resumo: 'O DeMoCenso vai mostrar a realidade de cada Capítulo do Maranhão para que o apoio chegue onde ele é mais necessário. Respondem o Mestre Conselheiro e o Presidente do Conselho Consultivo.',
+    local: 'Maranhão',
+    capa: 'img/noticias/2026-11-26-democenso.jpg',
+    texto: [
+      'O Grande Conselho e o Gabinete Estadual lançaram o DeMoCenso DeMolay Maranhão, o censo dos Capítulos do Estado. O objetivo é conhecer a realidade de cada Capítulo para levar apoio onde ele é mais necessário.',
+      'O questionário deve ser respondido pelo Mestre Conselheiro e pelo Presidente do Conselho Consultivo de cada Capítulo. As respostas vão ajudar o Grande Conselho e o Gabinete Estadual a entender como anda a Ordem DeMolay no Maranhão e a planejar ações para fortalecer os Capítulos.',
+      'Mestre Conselheiro e Presidente do Conselho Consultivo: a participação de cada Capítulo é fundamental. Responda pelo botão abaixo.',
+    ],
+    botao: ['https://docs.google.com/forms/d/e/1FAIpQLSd3xZDw482Ga2G9E7T5AiOjKOE8wv3GwF9FszvQ2kaBgznTdA/viewform', 'Responder o DeMoCenso'],
+    fotos: [
+      ['img/noticias/2026-11-26-democenso.jpg', ''],
+    ],
+  },
+  {
     id: 'porto-franco-534-mocao-2026-11',
     data: '2026-11-16',
     titulo: 'Capítulo Waldemar Gomes Pereira nº 534 recebe Moção de Aplausos da Câmara Municipal de Porto Franco',

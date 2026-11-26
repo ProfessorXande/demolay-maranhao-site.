@@ -85,9 +85,9 @@
     // fotos antigas (do Wix) têm fundo branco: o branco vira o mesmo fundo azul-acinzentado das fotos novas
     const antiga = p.foto && typeof p.foto !== 'string';
     const imagem = !p.foto ? '' : antiga
-      ? `<span class="foto__fundo"></span><img src="${esc(urlFoto(p.foto))}" alt="${esc('Foto de ' + p.nome)}" class="foto__antiga" loading="lazy" onerror="this.previousElementSibling.remove();this.remove()">`
+      ? `<span class="foto__fundo" style="position:absolute;inset:0;background:linear-gradient(180deg,#eef2f9,#cbd6e9)"></span><img src="${esc(urlFoto(p.foto))}" alt="${esc('Foto de ' + p.nome)}" class="foto__antiga" style="background:transparent;mix-blend-mode:multiply" loading="lazy" onerror="this.previousElementSibling.remove();this.remove()">`
       : img(urlFoto(p.foto), 'Foto de ' + p.nome);
-    return `<div class="foto"><div class="foto__dentro"><b>${esc(iniciais(p.nome))}</b>${imagem}</div>${insignia(cargo)}</div>`;
+    return `<div class="foto"><div class="foto__dentro" style="isolation:isolate"><b>${esc(iniciais(p.nome))}</b>${imagem}</div>${insignia(cargo)}</div>`;
   }
   function pessoa(p, cargo) {
     const c = cargo ?? p.cargo;
@@ -171,6 +171,7 @@
       <p class="materia__resumo">${esc(n.resumo)}</p>
       ${n.fotos && n.fotos[0] ? `<figure class="materia__foto">${img(n.fotos[0][0], n.fotos[0][1] || n.titulo)}${n.fotos[0][1] ? `<figcaption>${esc(n.fotos[0][1])}</figcaption>` : ''}</figure>` : ''}
       <div class="materia__texto">${n.texto.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+      ${n.botao ? `<div class="botoes" style="margin:8px 0 28px"><a class="btn btn--ouro" href="${esc(n.botao[0])}" target="_blank" rel="noopener">${esc(n.botao[1])}</a></div>` : ''}
       ${n.fotos && n.fotos.length > 1 ? `<div class="materia__galeria">${n.fotos.slice(1).map(f => `<figure>${img(f[0], f[1] || n.titulo)}${f[1] ? `<figcaption>${esc(f[1])}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
     </div></section>
     ${outras.length ? secao(`${cabeca('Notícias', 'Outras notícias', '')}<div class="noticias">${outras.map(cartaoNoticia).join('')}</div>`, 'secao--cinza') : ''}`;
@@ -180,12 +181,24 @@
     return L.length ? secao(`${cabeca('Notícias', 'Últimas notícias', '')}<div class="noticias">${L.map(cartaoNoticia).join('')}</div>
       <div class="botoes" style="justify-content:center;margin-top:32px"><a class="btn btn--azul" href="#noticias">Ver todas as notícias</a></div>`, 'secao--cinza') : '';
   };
+  const CENSO = 'https://docs.google.com/forms/d/e/1FAIpQLSd3xZDw482Ga2G9E7T5AiOjKOE8wv3GwF9FszvQ2kaBgznTdA/viewform';
   P.inicio = () => {
     const dmAtual = D.destaques[D.destaques.length - 1];
     return `
     <section class="hero">
       <div class="hero__foto" style="background-image:url('${IMG.foto}')"></div>
       <div class="miolo">
+        <style>
+          .censo-chamada{display:inline-flex;align-items:center;gap:12px;max-width:100%;margin:0 auto 22px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(10,22,52,.72);border:1.5px solid #e9b949;color:#fff;text-decoration:none;font-weight:600;line-height:1.3;text-align:left;box-shadow:0 0 0 0 rgba(233,185,73,.55);animation:censoPulso 2.4s ease-out infinite;transition:transform .2s,background .2s}
+          .censo-chamada:hover,.censo-chamada:focus-visible{transform:translateY(-2px);background:rgba(10,22,52,.92)}
+          .censo-chamada__selo{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e63946;font-size:20px}
+          .censo-chamada__texto b{color:#e9b949;letter-spacing:.04em}
+          .censo-chamada__seta{flex:none;color:#e9b949;font-size:1.2em}
+          @keyframes censoPulso{0%{box-shadow:0 0 0 0 rgba(233,185,73,.55)}70%{box-shadow:0 0 0 14px rgba(233,185,73,0)}100%{box-shadow:0 0 0 0 rgba(233,185,73,0)}}
+          @media (prefers-reduced-motion:reduce){.censo-chamada{animation:none}}
+          @media (max-width:620px){.censo-chamada{font-size:.88rem;padding:8px 14px 8px 8px}.censo-chamada__selo{width:34px;height:34px;font-size:17px}}
+        </style>
+        <a class="censo-chamada" href="${CENSO}" target="_blank" rel="noopener"><span class="censo-chamada__selo" aria-hidden="true">📋</span><span class="censo-chamada__texto"><b>DeMoCenso</b> · Responda e ajude a melhorar a Ordem DeMolay no Maranhão</span><span class="censo-chamada__seta" aria-hidden="true">→</span></a>
         <div class="hero__emblema">${img(IMG.emblema, 'Emblema do Grande Conselho Estadual da Ordem DeMolay do Maranhão')}</div>
         <p class="selo-texto">Grande Conselho Estadual nº 17</p>
         <h1>Ordem DeMolay <em>Maranhão</em></h1>
@@ -449,7 +462,7 @@
     const H = D.honrarias;
     return `${faixa('Honraria estadual', 'Mérito DeMolay Maranhão', 'A honraria que só a Ordem DeMolay maranhense pode conceder, entregue a quem prestou serviços de destaque à Ordem no Estado.', 'Galeria de Honra')}
       ${secao(`<div class="texto" style="grid-template-columns:minmax(0,1fr) 240px"><div style="min-width:0">${tabela('merito', ['Nome', 'Capítulo', 'ID', 'Concessão'], H.merito.map(linhaHonra))}</div>
-        <aside class="lateral">${img(IMG.emblema, 'Emblema do Grande Conselho do Maranhão')}<p><strong>${H.merito.length}</strong> agraciados do Maranhão</p><p>Concedido na gestão do Grande Mestre Estadual Marcus Rafael Araújo Miranda.</p></aside></div>`)}
+        <aside class="lateral">${img(IMG.emblema, 'Emblema do Grande Conselho do Maranhão')}<p><strong>${H.merito.length}</strong> agraciados do Maranhão</p><p>Concedido na gestão do Grande Mestre Estadual Marcus Rafael Araújo Miranda.</p><p style="margin-top:14px">Honraria regulamentada pelo Decreto nº 004/2025-2027.</p><div class="botoes" style="justify-content:center;margin-top:10px"><a class="btn btn--azul" href="documentos/decreto-004-2025-2027-merito-demolay-maranhao.pdf" target="_blank" rel="noopener">Ver o decreto</a></div></aside></div>`)}
       ${secao(`${cabeca('De outras jurisdições', 'Agraciados de fora do Maranhão', '')}${tabela('meritoFora', ['Nome', 'Cargo à época', 'ID', 'Concessão'], H.meritoFora.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[2])}</td><td class="num">${esc(r[1])}</td><td class="num">${esc(r[3])}</td></tr>`))}`, 'secao--cinza')}`;
   };
   P.destaques = () => {
